@@ -1,0 +1,10 @@
+{"id":"ctx1","text":"Command injection examples: unsanitized parameters passed to system() or exec()."}
+{"id":"ctx2","text":"Buffer overflow mitigation includes bounds checking and safe string handling."}
+{"id":"ctx3","text":"Insecure deserialization often happens when serialized user data triggers code execution."}
+{"id":"ctx4","text":"SQL injection examples: use of unescaped input in SQL queries."}
+{"id":"ctx5","text":"Cross-site scripting (XSS) happens when unescaped HTML is rendered from user input."}
+{"id":"ctx6","text":"Directory traversal can occur when file paths include '../' sequences and are not sanitized."}
+{"id":"ctx7","text":"Stack overflow vulnerabilities in C programs arise from unsafe strcpy or memcpy."}
+{"id":"ctx8","text":"Password reset link vulnerabilities include predictable tokens or missing invalidation."}
+{"id":"ctx9","text":"Command injection in PDF processors occurs via metadata fields interpreted as shell commands."}
+{"id":"ctx10","text":"Attachment parsing vulnerabilities may lead to memory corruption and DoS."}

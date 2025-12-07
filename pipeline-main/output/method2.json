@@ -1,0 +1,37 @@
+{
+  "ranked": [
+    {
+      "cwe": "CWE-787",
+      "freq": 57
+    },
+    {
+      "cwe": "CWE-20",
+      "freq": 35
+    },
+    {
+      "cwe": "CWE-120",
+      "freq": 23
+    },
+    {
+      "cwe": "CWE-119",
+      "freq": 18
+    },
+    {
+      "cwe": "CWE-415",
+      "freq": 4
+    },
+    {
+      "cwe": "CWE-131",
+      "freq": 1
+    }
+  ],
+  "llm_best": {
+    "cwe": "CWE-787",
+    "reason": "The PoC demonstrates a buffer overflow vulnerability due to the use of 'strcpy' without proper bounds checking, which is best classified under CWE-787 (Out-of-bounds Write)."
+  },
+  "fallback_best": {
+    "cwe": "CWE-787",
+    "freq": 57
+  },
+  "raw_llm_output": "{\n  \"cwe\": \"CWE-787\",\n  \"reason\": \"The PoC demonstrates a buffer overflow vulnerability due to the use of 'strcpy' without proper bounds checking, which is best classified under CWE-787 (Out-of-bounds Write).\"\n}"
+}
