@@ -1,0 +1,100 @@
+# LLM-HyPZ and FORGE-HW: Repository Overview
+
+This repository contains code for experiments and a pipeline for LLM-HyPZ and FORGE-HW frameworks.
+
+Authors: Rony Macwan, Zhaoming Wang
+Affiliation: Universiy of Arizona
+
+---
+
+## File Structure
+- crawler/
+  - cwe_scraper.py
+  - data_cleaned.csv
+  - preprocessing.ipynb
+- genie_repro/
+  - data/ (folder)
+  - outputs/ (folder)
+  - scripts/ (folder)
+  - src/ (folder)
+- pipeline-main/
+  - run_pipeline.py
+  - data/ (folder)
+  - methods/ (folder)
+  - output/ (folder)
+  - retrieval/ (folder)
+  - test/ (folder)
+  - utils/ (folder)
+
+
+---
+
+## Detailed file-by-file and directory descriptions
+
+### crawler/cwe_scraper.py
+Purpose
+- A Python script to scrape CWE (or other vulnerability/coding weaknesses) information and export structured data.
+
+Functions
+- Fetch CWE-related web pages or an index of CWE entries.
+- Parse HTML content of CWE pages (BeautifulSoup or html parsing libraries) to extract fields such as CWE ID, title, description, examples, references, and categories.
+- Normalize and clean scraped text to reduce HTML artifacts (strip tags, handle encodings).
+- Save the scraped results to CSV (for example `crawler/data_cleaned.csv`).
+
+---
+
+### crawler/preprocessing.ipynb
+Purpose
+- A Jupyter notebook used for data cleaning and exploratory data preprocessing of the raw scraped dataset
+
+---
+
+### crawler/data_cleaned.csv
+Purpose
+- The cleaned dataset produced by the scraping and preprocessing steps.
+---
+
+### pipeline-main/run_pipeline.py
+Purpose
+- The top-level runner/orchestrator for experiments and the main pipeline. This script usually wires together the pipeline stages defined in subdirectories.
+
+Typical responsibilities
+- Parse configuration.
+- Launch one or more pipeline stages in sequence, such as:
+  - Data ingestion/validation (reads from pipeline-main/data/ or crawler/)
+  - Preprocessing (calls code in pipeline-main/utils/)
+  - Indexing / retrieval setup (interface with pipeline-main/retrieval/)
+  - Method execution / model inference (interfaces to pipeline-main/methods/)
+  - Evaluation and results export (writes to pipeline-main/output/)
+- Provide logging, checkpointing and simple error handling.
+- Allow running the pipeline end-to-end or running specific stages (via flags).
+
+---
+
+### pipeline-main/ (directory breakdown)
+- data/
+  - Expected to hold datasets or dataset manifests consumed by the pipeline. Add prepared CSVs or links here.
+- methods/
+  - Implementation of model(s), evaluation routines, experiment variants or wrappers around inference logic. Each "method" may be a function/module representing an approach for retrieval, scoring, or LM interaction.
+- output/
+  - Pipeline or experiment outputs are stored here: predictions, evaluation metrics, logs, and artifacts.
+- retrieval/
+  - Retrieval index building, embedding code, vector store interfaces, and search wrappers.
+- test/
+  - Unit tests or integration tests for components of pipeline-main.
+- utils/
+  - Utility functions used across the pipeline (I/O helpers, text normalization helpers, logging utilities, config readers).
+
+---
+
+### genie_repro/ (directory breakdown)
+This directory appears aimed at reproducing experiments.
+
+- data/
+  - Holds datasets used for the reproduction runs. 
+- outputs/
+  - Stores experiment outputs, generated artifacts, and result logs for reproducibility tracking.
+- scripts/
+  - Convenience scripts for launching experiments, e.g., training scripts, evaluation wrappers, or data preprocessing helpers.
+- src/
+  - The source code implementing the model, training loops, evaluation metrics, data loaders, and utilities specific to reproduction experiments.
