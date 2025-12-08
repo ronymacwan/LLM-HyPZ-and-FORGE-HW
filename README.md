@@ -20,7 +20,7 @@ Affiliation: University of Arizona
 
 ## Overview
 
-This repository hosts code for scraping CWE data, preprocessing, reproducing experiments, and running an end-to-end pipeline for experiments with LLM-HyPZ and FORGE-HW. The project is split into a crawler for data collection, a reproduction folder for experiments, and a pipeline for running experiments and evaluations.
+This repository has code for scraping CWE data, preprocessing, reproducing experiments, and running an end-to-end pipeline for experiments with LLM-HyPZ and FORGE-HW. 
 
 ---
 
@@ -121,19 +121,3 @@ Basic suggestions to get started (adapt based on your environment and dependenci
 Notes:
 - Check each subdirectory for README or docs that describe dataset formats and method-specific instructions.
 - Ensure any API keys or large-model setups are configured via environment variables or a local config file before running model code.
-
----
-
-## Contributing
-
-Contributions, bug reports, and improvements are welcome. Please open issues or pull requests describing your changes and the motivation.
-
----
-
-## License & contact
-
-- Authors: Rony Macwan, Zhaoming Wang  
-- Affiliation: University of Arizona
-
-If you want me to: (1) save this as `README.md` in the repository, or (2) make additional improvements such as adding example commands or a minimal requirements file, tell me which option and I will prepare the corresponding changes.
-```
