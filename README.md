@@ -5,19 +5,6 @@ This repository contains code and pipelines for experiments using the LLM-HyPZ a
 Authors: Rony Macwan, Zhaoming Wang  
 Affiliation: University of Arizona
 
----
-
-## Table of contents
-
-- [Overview](#overview)
-- [File structure](#file-structure)
-- [Detailed descriptions](#detailed-descriptions)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License & contact](#license--contact)
-
----
-
 ## Overview
 
 This repository has code for scraping CWE data, preprocessing, reproducing experiments, and running an end-to-end pipeline for experiments with LLM-HyPZ and FORGE-HW. 
@@ -57,7 +44,7 @@ This repository has code for scraping CWE data, preprocessing, reproducing exper
   - Save results to CSV (e.g., `crawler/data_cleaned.csv`)
 
 - `preprocessing.ipynb`  
-  Jupyter notebook for exploratory data analysis and preprocessing of the scraped dataset.
+  Jupyter notebook for preprocessing of the scraped dataset.
 
 - `data_cleaned.csv`  
   Cleaned dataset produced by the scraping and preprocessing steps.
@@ -95,29 +82,3 @@ A directory intended for reproducing experiments.
 - `outputs/` — experiment outputs and logs for reproducibility.
 - `scripts/` — convenience scripts to launch experiments (training/eval wrappers, preprocessing).
 - `src/` — source code implementing models, training loops, metrics, and data loaders.
-
----
-
-## Usage
-
-Basic suggestions to get started (adapt based on your environment and dependencies):
-
-1. Create and activate a virtual environment:
-   - python -m venv venv
-   - source venv/bin/activate  (macOS / Linux) or `venv\Scripts\activate` (Windows)
-
-2. Install dependencies:
-   - pip install -r requirements.txt
-   (If `requirements.txt` is not present, inspect each subfolder for dependency lists or notebooks.)
-
-3. Scrape and preprocess CWE data (if needed):
-   - python crawler/cwe_scraper.py
-   - Open `crawler/preprocessing.ipynb` to inspect and refine the cleaned data.
-
-4. Run the main pipeline:
-   - python pipeline-main/run_pipeline.py --help
-   - Use flags or config options to run specific stages or the entire pipeline.
-
-Notes:
-- Check each subdirectory for README or docs that describe dataset formats and method-specific instructions.
-- Ensure any API keys or large-model setups are configured via environment variables or a local config file before running model code.
